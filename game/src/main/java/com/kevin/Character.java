@@ -24,7 +24,7 @@ public class Character {
 
     private void validate(int y, int x){
         if (y < 0 || x < 0) {
-            throw new InvalidPositionException("The position in both axis should be positive");
+            throw new InvalidPositionException("The position in both axis should be 0 or higher");
         }
     }
 }

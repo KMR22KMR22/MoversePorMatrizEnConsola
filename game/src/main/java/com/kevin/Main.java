@@ -13,23 +13,33 @@ public class Main {
 
         Scanner sc = new Scanner(System.in);
 
-        String mov = "";
+        String mov;
 
         while (true) {
-            System.out.println("Muevete con (a,w,s,d) o presiona p para salir");
+            System.out.println("Move with (a,w,s,d) or press p to exit");
 
-            mov = sc.nextLine();
+            mov = sc.nextLine().toLowerCase();
 
             if (mov.equals("w")) {
-                scene.moveUp();
+                if (!scene.moveUp()) {
+                    alertInvalidMovement();
+                }
             } else if (mov.equals("s")) {
-                scene.moveDown();
+                if (!scene.moveDown()) {
+                    alertInvalidMovement();
+                }
             } else if (mov.equals("a")) {
-                scene.moveLeft();
+                if (!scene.moveLeft()) {
+                    alertInvalidMovement();
+                }
             } else if (mov.equals("d")) {
-                scene.moveRight();
+                if (!scene.moveRight()) {
+                    alertInvalidMovement();
+                }
             }else if (mov.equals("p")) {
                 break;
+            }else{
+                System.out.println("Invalid key");
             }
 
             painter.paintGround();
@@ -38,6 +48,10 @@ public class Main {
 
         sc.close();
 
+    }
+
+    private static void alertInvalidMovement(){
+        System.out.println("Invalid movement");
     }
 
 }

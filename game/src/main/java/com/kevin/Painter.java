@@ -2,8 +2,8 @@ package com.kevin;
 
 public class Painter {
 
-    private Scene scene;
-    private String[][] ground;
+    private final Scene scene;
+    private final String[][] ground;
 
     public Painter(Scene s){
         scene = s;
