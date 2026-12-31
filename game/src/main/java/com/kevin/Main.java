@@ -16,7 +16,7 @@ public class Main {
         String mov = "";
 
         while (true) {
-            System.out.println("Muevete con (a,w,s,d) y presiona p para salir");
+            System.out.println("Muevete con (a,w,s,d) o presiona p para salir");
 
             mov = sc.nextLine();
 
