@@ -1,19 +1,16 @@
 package com.kevin;
 
-public class Scenary {
+public class Scene {
     private Character character;
-    private String[][] ground;
-    private int[] currentPosition;
     private int floorLength;
 
-    public Scenary(Character character, int floorLength) {
+    public Scene(Character character, int floorLength) {
         this.floorLength = floorLength;
-        this.ground = new String[floorLength][floorLength];
         this.character = character;
-        this.currentPosition = character.getPosition();
     }
 
     public void moveUp() {
+        int[] currentPosition = character.getPosition();
         if (currentPosition[0] == 0) {
             System.out.println("no te puedes mover arriba");
         } else {
@@ -24,6 +21,7 @@ public class Scenary {
     }
 
     public void moveDown() {
+        int[] currentPosition = character.getPosition();
         if (currentPosition[0] == floorLength - 1) {
             System.out.println("no te puedes mover abajo");
         } else {
@@ -34,6 +32,7 @@ public class Scenary {
     }
 
     public void moveRight() {
+        int[] currentPosition = character.getPosition();
         if (currentPosition[1] == floorLength - 1) {
             System.out.println("no te puedes mover a la derecha");
         } else {
@@ -44,6 +43,7 @@ public class Scenary {
     }
 
     public void moveLeft() {
+        int[] currentPosition = character.getPosition();
         if (currentPosition[1] == 0) {
             System.out.println("no te puedes mover a la izquierda");
         } else {
@@ -53,11 +53,7 @@ public class Scenary {
 
     }
 
-    public String[][] getGround() {
-        return this.ground;
-    }
-
-    public int[] getCurrentPosition() {
-        return this.currentPosition;
+    public int getLength(){
+        return floorLength;
     }
 }

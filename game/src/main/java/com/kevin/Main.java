@@ -5,8 +5,8 @@ import java.util.Scanner;
 public class Main {
     public static void main(String[] args) {
         Character c = new Character(0, 0);
-        Scenary s = new Scenary(c, 5);
-        Painter p = new Painter(s);
+        Scene s = new Scene(c, 5);
+        Painter p = new Painter(s.getLength(), c);
 
         p.paintGround();
         p.showGround();
@@ -15,8 +15,8 @@ public class Main {
 
         String mov = "";
 
-        while (!mov.equals("p")) {
-            System.out.println("Muevete con (A,W,S,D)");
+        while (true) {
+            System.out.println("Muevete con (a,w,s,d) y presiona p para salir");
 
             mov = sc.nextLine();
 
@@ -28,12 +28,15 @@ public class Main {
                 s.moveLeft();
             } else if (mov.equals("d")) {
                 s.moveRight();
-                
+            }else if (mov.equals("p")) {
+                break;
             }
 
             p.paintGround();
             p.showGround();
         }
+
+        sc.close();
 
     }
 

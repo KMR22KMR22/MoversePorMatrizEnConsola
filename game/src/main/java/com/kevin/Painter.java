@@ -2,18 +2,20 @@ package com.kevin;
 
 public class Painter {
 
-    private Scenary scenary;
+    private Character character;
+    private String[][] ground;
 
-    public Painter(Scenary scenary){
-        this.scenary = scenary;
+    public Painter(int SceneLenght, Character character){
+        ground = new String[SceneLenght][SceneLenght];
+        this.character = character;
     }
 
     public void paintGround(){
-        String[][] ground = scenary.getGround();
+        int[] position = character.getPosition();
 
         for(int i=0; i<ground.length; i++){
             for(int j=0; j<ground[0].length; j++){
-                if(scenary.getCurrentPosition()[0] == i && scenary.getCurrentPosition()[1] == j){
+                if(position[0] == i && position[1] == j){
                     ground[i][j] = "|";
                 }else{
                     ground[i][j] = "="; 
@@ -25,9 +27,9 @@ public class Painter {
     }
 
     public void showGround(){
-        for(int i=0; i<scenary.getGround().length; i++){
-            for(int j=0; j<scenary.getGround()[0].length; j++){
-                System.out.print(scenary.getGround()[i][j] + " ");
+        for(int i=0; i<ground.length; i++){
+            for(int j=0; j<ground[0].length; j++){
+                System.out.print(ground[i][j] + " ");
             }
             System.out.println();
         }

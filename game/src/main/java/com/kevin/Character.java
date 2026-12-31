@@ -10,7 +10,7 @@ public class Character {
     }
 
     public int[] getPosition(){
-        return new int[]{x,y};
+        return new int[]{y,x};
     }
 
     public void setPosition(int y, int x){
