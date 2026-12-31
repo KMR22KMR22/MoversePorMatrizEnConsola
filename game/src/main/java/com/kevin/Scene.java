@@ -53,6 +53,10 @@ public class Scene {
         return sceneLength;
     }
 
+    public Character getCharacter(){
+        return character;
+    }
+
     private boolean isValidMovement(int[] nextPosition) {
         if (nextPosition[0] < 0 ||
                 nextPosition[0] >= sceneLength ||

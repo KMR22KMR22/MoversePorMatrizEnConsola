@@ -4,12 +4,12 @@ import java.util.Scanner;
 
 public class Main {
     public static void main(String[] args) {
-        Character c = new Character(0, 0);
-        Scene s = new Scene(c, 5);
-        Painter p = new Painter(s.getLength(), c);
+        Character character = new Character(0, 0);
+        Scene scene = new Scene(character, 5);
+        Painter painter = new Painter(scene);
 
-        p.paintGround();
-        p.showGround();
+        painter.paintGround();
+        painter.showGround();
 
         Scanner sc = new Scanner(System.in);
 
@@ -21,19 +21,19 @@ public class Main {
             mov = sc.nextLine();
 
             if (mov.equals("w")) {
-                s.moveUp();
+                scene.moveUp();
             } else if (mov.equals("s")) {
-                s.moveDown();
+                scene.moveDown();
             } else if (mov.equals("a")) {
-                s.moveLeft();
+                scene.moveLeft();
             } else if (mov.equals("d")) {
-                s.moveRight();
+                scene.moveRight();
             }else if (mov.equals("p")) {
                 break;
             }
 
-            p.paintGround();
-            p.showGround();
+            painter.paintGround();
+            painter.showGround();
         }
 
         sc.close();

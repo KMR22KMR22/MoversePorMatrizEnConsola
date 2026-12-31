@@ -1,21 +1,18 @@
 package com.kevin;
 
-import com.kevin.exception.NullParameterException;
-import com.kevin.exception.TooSmallSceneException;
-
 public class Painter {
 
-    private Character character;
+    private Scene scene;
     private String[][] ground;
 
-    public Painter(int sceneLenght, Character character){
-        validator(sceneLenght, character);
-        ground = new String[sceneLenght][sceneLenght];
-        this.character = character;
+    public Painter(Scene s){
+        scene = s;
+        ground = new String[s.getLength()][s.getLength()];
     }
 
 
     public void paintGround(){
+        Character character = scene.getCharacter();
         int[] position = character.getPosition();
 
         for(int i=0; i<ground.length; i++){
@@ -37,16 +34,6 @@ public class Painter {
                 System.out.print(ground[i][j] + " ");
             }
             System.out.println();
-        }
-    }
-
-    private void validator(int sceneLength, Character character){
-        if (sceneLength <3) {
-            throw new TooSmallSceneException("The scene space should be at least 3");
-        }
-
-        if (character == null) {
-            throw new NullParameterException("The character parameter can not be null");
         }
     }
 }
