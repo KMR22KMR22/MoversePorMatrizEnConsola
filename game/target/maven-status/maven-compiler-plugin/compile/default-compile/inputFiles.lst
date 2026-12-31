@@ -1,4 +1,8 @@
 E:\Programacion\Java\MisProyectos\MoversePorMatrizEnConsola\game\src\main\java\com\kevin\Character.java
+E:\Programacion\Java\MisProyectos\MoversePorMatrizEnConsola\game\src\main\java\com\kevin\exception\AppException.java
+E:\Programacion\Java\MisProyectos\MoversePorMatrizEnConsola\game\src\main\java\com\kevin\exception\InvalidPositionException.java
+E:\Programacion\Java\MisProyectos\MoversePorMatrizEnConsola\game\src\main\java\com\kevin\exception\NullParameterException.java
+E:\Programacion\Java\MisProyectos\MoversePorMatrizEnConsola\game\src\main\java\com\kevin\exception\TooSmallSceneException.java
 E:\Programacion\Java\MisProyectos\MoversePorMatrizEnConsola\game\src\main\java\com\kevin\Main.java
 E:\Programacion\Java\MisProyectos\MoversePorMatrizEnConsola\game\src\main\java\com\kevin\Painter.java
 E:\Programacion\Java\MisProyectos\MoversePorMatrizEnConsola\game\src\main\java\com\kevin\Scene.java

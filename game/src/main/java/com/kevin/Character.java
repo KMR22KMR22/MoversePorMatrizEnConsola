@@ -17,6 +17,7 @@ public class Character {
     }
 
     public void setPosition(int y, int x){
+        validate(y, x);
         this.x = x;
         this.y = y;
     }
