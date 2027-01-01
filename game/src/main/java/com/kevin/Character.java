@@ -3,27 +3,24 @@ package com.kevin;
 import com.kevin.exception.InvalidPositionException;
 
 public class Character {
-    private int y;
-    private int x;
+    private Position position;
 
-    public Character(int y, int x){
-        validate(y, x);
-        this.x = x;
-        this.y = y;
+    public Character(Position position){
+        validate(position);
+        this.position = position;
     }
 
-    public int[] getPosition(){
-        return new int[]{y,x};
+    public Position getPosition(){
+        return position;
     }
 
-    public void setPosition(int y, int x){
-        validate(y, x);
-        this.x = x;
-        this.y = y;
+    public void setPosition(Position p){
+        position.setRow(p.getRow());
+        position.setColumn(p.getColumn());
     }
 
-    private void validate(int y, int x){
-        if (y < 0 || x < 0) {
+    private void validate(Position p){
+        if (p.getColumn() < 0 || p.getRow() < 0) {
             throw new InvalidPositionException("The position in both axis should be 0 or higher");
         }
     }

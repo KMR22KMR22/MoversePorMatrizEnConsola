@@ -8,59 +8,64 @@ public class Scene {
     private final Character character;
     private final int sceneLength;
 
-    public Scene(Character character, int sceneLength) {
-        validate(character, sceneLength);
-        this.sceneLength = sceneLength;
+    public Scene(Character character, int length) {
+        validate(character, length);
+        sceneLength = length;
         this.character = character;
     }
 
-    public boolean moveUp() {
-        int[] currentPosition = character.getPosition();
-        currentPosition[0] = currentPosition[0] - 1;
-        return updatePosition(currentPosition);
-    }
-
-    
-
-    public boolean moveDown() {
-        int[] currentPosition = character.getPosition();
-        currentPosition[0] = currentPosition[0] + 1;
-        return updatePosition(currentPosition);
+    public boolean moveLeft() {
+        int column = character.getPosition().getColumn();
+        int newPosition = column - 1;
+        return updateColumn(newPosition);
     }
 
     public boolean moveRight() {
-        int[] currentPosition = character.getPosition();
-        currentPosition[1] = currentPosition[1] + 1;
-        return updatePosition(currentPosition);
+        int column = character.getPosition().getColumn();
+        int newPosition = column + 1;
+        return updateColumn(newPosition);
     }
 
-    public boolean moveLeft() {
-        int[] currentPosition = character.getPosition();
-        currentPosition[1] = currentPosition[1] - 1;
-        return updatePosition(currentPosition);
+    public boolean moveDown() {
+        int row = character.getPosition().getRow();
+        int newPosition = row + 1;
+        return updateRow(newPosition);
+    }
+
+    public boolean moveUp() {
+        int row = character.getPosition().getRow();
+        int newPosition = row - 1;
+        return updateRow(newPosition);
     }
 
     public int getLength() {
         return sceneLength;
     }
 
-    public Character getCharacter(){
+    public Character getCharacter() {
         return character;
     }
 
-    private boolean isValidMovement(int[] nextPosition) {
-        if (nextPosition[0] < 0 ||
-                nextPosition[0] >= sceneLength ||
-                nextPosition[1] < 0 ||
-                nextPosition[1] >= sceneLength) {
+    private boolean isValidMovement(int newPosition) {
+        if (newPosition < 0 || newPosition >= sceneLength) {
             return false;
         }
         return true;
     }
 
-    private boolean updatePosition(int[] currentPosition) {
-        if (isValidMovement(currentPosition)) {
-            character.setPosition(currentPosition[0], currentPosition[1]);
+    private boolean updateColumn(int newPosition) {
+        if (isValidMovement(newPosition)) {
+            character.getPosition().setColumn(newPosition);
+            ;
+            return true;
+        }
+        return false;
+    }
+
+    private boolean updateRow(int newPosition) {
+        if (isValidMovement(newPosition)) {
+            character.getPosition().setRow(newPosition);
+            ;
             return true;
         }
         return false;
@@ -75,13 +80,12 @@ public class Scene {
             throw new TooSmallSceneException("The scene space should be at least 3");
         }
 
-        int[] initialPosition = c.getPosition();
+        int row = c.getPosition().getRow();
+        int column = c.getPosition().getColumn();
 
-        if (initialPosition[0] < 0 ||
-                initialPosition[0] >= length ||
-                initialPosition[1] < 0 ||
-                initialPosition[1] >= length) {
-            
+        if ((row < 0 || row >= length) ||
+                (column < 0 || column >= length)) {
+
             throw new InvalidPositionException("Initial position not permitted");
         }
     }

@@ -13,11 +13,11 @@ public class Painter {
 
     public void paintGround(){
         Character character = scene.getCharacter();
-        int[] position = character.getPosition();
+        Position position = character.getPosition();
 
         for(int i=0; i<ground.length; i++){
             for(int j=0; j<ground[0].length; j++){
-                if(position[0] == i && position[1] == j){
+                if(position.getRow() == i && position.getColumn() == j){
                     ground[i][j] = "|";
                 }else{
                     ground[i][j] = "="; 

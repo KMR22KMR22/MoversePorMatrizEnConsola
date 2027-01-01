@@ -4,7 +4,8 @@ import java.util.Scanner;
 
 public class Main {
     public static void main(String[] args) {
-        Character character = new Character(0, 0);
+        Position position = new Position(0, 0);
+        Character character = new Character(position);
         Scene scene = new Scene(character, 5);
         Painter painter = new Painter(scene);
 
